@@ -45,3 +45,35 @@ input[type="radio"] {
     border-radius: 5px;
     background-color: #f1f1f1;
 }
+
+.color-box{
+    height: 50px;
+    width: 50px;
+}
+
+.App{
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 100vh;
+}
+
+.color-palate{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;   
+    justify-content: center;
+}
+
+.color-box{
+    height: 50px;
+    width: 50px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+
+.custom-color-picker{
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}   
