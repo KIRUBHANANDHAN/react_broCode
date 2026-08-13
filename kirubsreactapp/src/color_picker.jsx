@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function ColorPicker() {
@@ -11,25 +11,48 @@ function ColorPicker() {
         setbackgroundColor(color);
     }
 
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+        document.title = `Count:${count + 1}`
+         console.log('useeffect triggered'); 
+    }, [count])
+
+    const increamentCount = () => {
+        setCount(count + 1);
+       
+//  document.title = `Count:${count + 1}`
+    }
     return (
-        <div style={{ backgroundColor }}>
-            <h1>Color picker</h1>
-            <div className='color-palate'>
-                {colors.map((color, index) => (
-                    <div key={index}
-                        className='color-box'
-                        style={{ backgroundColor: color }}
-                        onClick={() => handleColorChange(color)}>
 
-                    </div>
-                ))}
+        <>
+
+            <div>
+                <h1>use effect hook</h1>
+                <button onClick={increamentCount}>Increament</button>
             </div>
 
-            <div className="custom-color-picker">
-                <input type="color" value={backgroundColor}
-                onChange={(e) => handleColorChange(e.target.value)}/>
+            <div style={{ backgroundColor }}>
+                <h1>Color picker</h1>
+                <div className='color-palate'>
+                    {colors.map((color, index) => (
+                        <div key={index}
+                            className='color-box'
+                            style={{ backgroundColor: color }}
+                            onClick={() => handleColorChange(color)}>
+
+                        </div>
+                    ))}
+                </div>
+
+                <div className="custom-color-picker">
+                    <input type="color" value={backgroundColor}
+                        onChange={(e) => handleColorChange(e.target.value)} />
+                </div>
             </div>
-        </div>
+
+
+
+        </>
     )
 
 }
