@@ -6,6 +6,7 @@ import Header from './Header'
 import Footer from './Footer'
 import Food from './Food';
 import Card from './Card';
+import ParentComponent from './Parent_component'
 
 function App() {
   const [count, setCount] = useState(0);
