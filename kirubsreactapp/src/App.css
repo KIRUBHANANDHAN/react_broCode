@@ -77,3 +77,13 @@ input[type="radio"] {
     display: flex;
     justify-content: center;
 }   
+
+.clock{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: aquamarine;
+    font-size: 4rem;
+    color: blue;
+}
