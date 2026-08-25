@@ -6,6 +6,7 @@ import ColorPicker from './color_picker.jsx'
 import MouseTracker from './mouse_tracker.jsx'
 import ParentComponent from './Parent_component.jsx'
 import DigitalClock from './digitalClock.jsx'
+import { CounterWithReducer } from './counterWithReducer.jsx'
 
 createRoot(document.getElementById('root')).render(
   <>
@@ -14,5 +15,6 @@ createRoot(document.getElementById('root')).render(
     <ParentComponent />
     <MouseTracker />
     <DigitalClock />
+    <CounterWithReducer />
     </>
 )
