@@ -5,8 +5,11 @@ import Header from './Header'
 import Footer from './Footer'
 import Food from './Food';
 import Card from './Card';
-import axios from 'axios'
+import axios from 'axios';
+import { Provider } from 'react-redux';
+import { store } from './store';
 function App() {
+
   const [count, setCount] = useState(0);
   const [step, setStep] = useState(1);
   const [counter, setCounter] = useState([{ id: 1, value: 0 }]);
@@ -86,16 +89,15 @@ function App() {
   }
 
   return (
+    
     <>
+    <Provider store={store}>
       <div>
         <h1>API's</h1>
         <ul>
-          {data.map(item => (
-            <li key={item.id}>
-              <h2>{item.title}</h2>
-              <p>{item.body}</p>
-            </li>
-          ))}
+          <li>ID: {data.id}</li>
+          <li>Title: <b>{data.title}</b></li>
+          <li>Body: <i>{data.body}</i></li>
         </ul>
       </div>
       <div className="app-container">
@@ -168,10 +170,12 @@ function App() {
           </div>
         </form>
       </div>
+
       <Header></Header>
       <Footer></Footer>
       <Food></Food>
       <Card></Card>
+  </Provider>
     </>
   )
 }
